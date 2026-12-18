@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Sede Electrónica de Educación</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="gov-header">
+    <div class="gov-header__inner">
+      <div class="brand-mark" aria-hidden="true">MEFP</div>
+      <div>
+        <strong>Ministerio de Educación y Formación Profesional</strong>
+        <span>Sede Electrónica</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-heading">
+      <p class="breadcrumb">Sede electrónica / Registro</p>
+      <h1>Formulario de registro</h1>
+    </div>
+
+    <form id="registration-form" novalidate>
+      <section class="form-section" aria-labelledby="user-data-heading">
+        <h2 id="user-data-heading">Datos del usuario</h2>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="identifier">Nombre de usuario <span>*</span></label>
+            <input id="identifier" name="identifier" type="text" placeholder="usuario.educacion" required>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="first-name">Nombre <span>*</span></label>
+            <input id="first-name" name="firstName" type="text" placeholder="María" required>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="first-surname">Primer apellido <span>*</span></label>
+            <input id="first-surname" name="firstSurname" type="text" placeholder="García" required>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="second-surname">Segundo apellido</label>
+            <input id="second-surname" name="secondSurname" type="text" placeholder="López">
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="birth-date">Fecha de nacimiento <span>*</span></label>
+            <input id="birth-date" name="birthDate" type="text" inputmode="numeric" placeholder="31/12/1990" maxlength="10" required>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="document-type">Tipo de documento <span>*</span></label>
+            <select id="document-type" name="documentType" required>
+              <option value="DNI">DNI</option>
+              <option value="NIE">NIE</option>
+            </select>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="document-number" id="document-number-label">Nº de documento / IDESP <span>*</span></label>
+            <input id="document-number" name="documentNumber" type="text" placeholder="12345678Z" maxlength="9" required>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="password">Contraseña <span>*</span></label>
+            <input id="password" name="password" type="password" placeholder="Mínimo 12 caracteres" required>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="repeat-password">Repita contraseña <span>*</span></label>
+            <input id="repeat-password" name="repeatPassword" type="password" placeholder="Repita la contraseña" required>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="phone">Teléfono móvil <span>*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="612345678" maxlength="12" required>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electrónico <span>*</span></label>
+            <input id="email" name="email" type="email" placeholder="nombre@ejemplo.es" required>
+            <small class="error-message"></small>
+          </div>
+
+          <div class="field">
+            <label for="repeat-email">Repita correo electrónico <span>*</span></label>
+            <input id="repeat-email" name="repeatEmail" type="email" placeholder="nombre@ejemplo.es" required>
+            <small class="error-message"></small>
+          </div>
+        </div>
+
+        <aside class="info-box">
+          <strong>Información</strong>
+          <p>Este identificador se utilizará como usuario de acceso a la Sede Electrónica.</p>
+        </aside>
+      </section>
+
+      <section class="form-section" aria-labelledby="declarations-heading">
+        <h2 id="declarations-heading">Declaraciones</h2>
+
+        <label class="checkbox-row" for="truth-declaration">
+          <input id="truth-declaration" name="truthDeclaration" type="checkbox" required>
+          <span>Declaro que los datos que figuran en la solicitud de registro son ciertos, asumiendo las responsabilidades derivadas de su inexactitud.</span>
+        </label>
+
+        <label class="checkbox-row" for="consent">
+          <input id="consent" name="consent" type="checkbox" required>
+          <span>Doy mi consentimiento al tratamiento de mis datos personales.</span>
+        </label>
+        <small id="consent-error" class="error-message consent-error"></small>
+
+        <div class="privacy-note">
+          <h3>Información básica sobre protección de datos</h3>
+          <p>Los datos personales recogidos se incorporarán al registro denominado SEDE ELECTRÓNICA.</p>
+          <dl>
+            <div><dt>Responsable</dt><dd>Subsecretaría de Educación y Formación Profesional</dd></div>
+            <div><dt>Finalidad</dt><dd>Registro de ciudadanos para realizar trámites electrónicos.</dd></div>
+            <div><dt>Legitimación</dt><dd>Consentimiento del interesado y orden EDU/947/2010.</dd></div>
+            <div><dt>Destinatarios</dt><dd>No están previstos.</dd></div>
+          </dl>
+          <p>Puede consultar la <a href="https://sede.educacion.gob.es/registro-electronicopro/proteccion-datos" target="_blank" rel="noopener">información adicional sobre protección de datos</a>.</p>
+        </div>
+      </section>
+
+      <div id="error-summary" class="error-summary" role="alert" aria-live="polite" hidden>
+        <h2>Errores en el formulario</h2>
+        <ul id="error-list"></ul>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-button">Enviar registro</button>
+      </div>
+    </form>
+
+    <dialog id="confirmation-dialog">
+      <form method="dialog">
+        <h2>Confirmar envío</h2>
+        <p>¿Desea enviar el formulario de registro?</p>
+        <div class="dialog-actions">
+          <button value="cancel" class="secondary-button">Cancelar</button>
+          <button id="confirm-submit" value="confirm" class="primary-button">Confirmar y enviar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="success-message" class="success-message" role="status" hidden>
+      El formulario se ha enviado correctamente.
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,230 @@
+:root {
+  --navy: #0b4a72;
+  --blue: #0875b4;
+  --ink: #263238;
+  --muted: #5f6b70;
+  --line: #ccd5da;
+  --surface: #ffffff;
+  --page: #eef3f5;
+  --info: #eef6fb;
+  --error: #b42318;
+  --error-bg: #fff1f0;
+  --success: #146c43;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+.gov-header {
+  border-top: 5px solid #d8a900;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.gov-header__inner {
+  max-width: 980px;
+  min-height: 88px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gov-header__inner strong,
+.gov-header__inner span { display: block; }
+.gov-header__inner span { color: var(--muted); }
+
+.brand-mark {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--navy);
+  border: 3px solid #d8a900;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-heading {
+  margin-bottom: 18px;
+}
+
+.breadcrumb {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+h1 { margin: 0; font-size: 32px; color: var(--navy); }
+
+.form-section {
+  margin-bottom: 18px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy);
+}
+
+.form-section h2 {
+  margin: 0 0 18px;
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.field label span { color: var(--error); }
+
+input, select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 1px solid #89989f;
+  border-radius: 2px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+input:focus, select:focus {
+  outline: 3px solid rgba(8, 117, 180, 0.18);
+  border-color: var(--blue);
+}
+
+input.invalid, select.invalid {
+  border-color: var(--error);
+  background: #fffafa;
+}
+
+.error-message {
+  min-height: 18px;
+  display: block;
+  margin-top: 4px;
+  color: var(--error);
+  font-size: 12px;
+}
+
+.info-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--info);
+  border-left: 4px solid var(--blue);
+}
+
+.info-box p { margin: 4px 0 0; }
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0;
+  cursor: pointer;
+}
+
+.checkbox-row input {
+  width: 18px;
+  min-height: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.privacy-note {
+  margin-top: 18px;
+  padding: 16px;
+  background: #f7f9fa;
+  border: 1px solid var(--line);
+}
+
+.privacy-note h3 { margin-top: 0; color: var(--navy); }
+
+.privacy-note dl { margin: 0; }
+.privacy-note dl div { display: grid; grid-template-columns: 120px 1fr; padding: 5px 0; }
+.privacy-note dt { font-weight: 800; }
+.privacy-note dd { margin: 0; }
+
+.error-summary {
+  margin: 18px 0;
+  padding: 16px 20px;
+  border: 2px solid var(--error);
+  background: var(--error-bg);
+}
+
+.error-summary h2 { margin: 0 0 8px; font-size: 18px; }
+.error-summary ul { margin: 0; padding-left: 20px; }
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-button { color: white; background: var(--navy); }
+.primary-button:hover { background: #083954; }
+.secondary-button { color: var(--navy); background: white; border-color: var(--navy); }
+
+.success-message {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--success);
+  color: var(--success);
+  background: #effaf4;
+  font-weight: 700;
+}
+
+dialog {
+  max-width: 420px;
+  width: calc(100% - 32px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  border-radius: 4px;
+  padding: 22px;
+  box-shadow: 0 14px 36px rgba(20, 40, 50, 0.24);
+}
+
+dialog::backdrop { background: rgba(20, 32, 38, 0.48); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+@media (max-width: 680px) {
+  main { padding: 14px; }
+  .gov-header__inner { min-height: 76px; padding: 10px 14px; }
+  h1 { font-size: 26px; }
+  .form-section { padding: 16px; }
+  .field-grid { grid-template-columns: 1fr; }
+  .privacy-note dl div { grid-template-columns: 1fr; }
+}
